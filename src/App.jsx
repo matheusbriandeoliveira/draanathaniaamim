@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from 'react'
+import { usePhysicalMotion } from './usePhysicalMotion'
+import './App.css'
+import Header from './Header'
+import './HeroEntrance.css'
+
+function App() {
+  const [showFloatingWhatsapp, setShowFloatingWhatsapp] = useState(false)
+  const heroRef = useRef(null)
+  const motionRoot = usePhysicalMotion()
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      setShowFloatingWhatsapp(!entry.isIntersecting && entry.boundingClientRect.bottom <= 0)
+    }, { threshold: 0 })
+    observer.observe(heroRef.current)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <main className="hero-shell" ref={motionRoot}>
+      <section ref={heroRef} className="hero-panel" aria-label="Apresentação da Dra. Anathania Amim">
+        <Header />
+
+        <div className="hero-copy">
+          <div className="professional-tag">CIRURGIÃ-DENTISTA | CROSP 142619</div>
+          <h1>
+            <span>Seu sorriso conta</span>
+            <span>uma história.</span>
+          </h1>
+          <p className="hero-subtitle">
+            <span>Te ajudo a expressar a beleza de ser</span>
+            <span>quem você é.</span>
+          </p>
+          <a
+            className="hero-appointment"
+            data-spring="interactive"
+            href="https://wa.me/5514997656912?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta."
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img src="/whatsapp.png" alt="" />
+            <span>Agende uma consulta</span>
+          </a>
+        </div>
+
+        <a
+          className="instagram-card"
+          href="https://www.instagram.com/dra.anathania_amim/"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Instagram da Dra. Anathania Amim"
+        >
+          <span className="profile-photo-wrap">
+            <img className="profile-photo" src="/miniaturaFoto.png" alt="" />
+            <img className="verified-badge" src="/verificado.png" alt="Verificado" />
+          </span>
+          <span className="instagram-copy">
+            <span className="instagram-name">Dra. Anathania Amim</span>
+            <span className="instagram-handle">@dra.anathania_amim</span>
+          </span>
+        </a>
+      </section>
+      <a
+        className={`floating-whatsapp${showFloatingWhatsapp ? ' is-visible' : ''}`}
+        aria-hidden={!showFloatingWhatsapp}
+        tabIndex={showFloatingWhatsapp ? 0 : -1}
+        href="https://wa.me/5514997656912?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta."
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Agendar uma consulta pelo WhatsApp"
+      >
+        <img src="/whatsapp.png" alt="" />
+      </a>
+    </main>
+  )
+}
+
+export default App
