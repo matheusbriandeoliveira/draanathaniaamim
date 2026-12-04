@@ -17,7 +17,6 @@ function MenuIcon() {
 export default function Header() {
   const dialog = useRef(null)
   const trigger = useRef(null)
-  const drawer = useRef(null)
   const motion = useRef(null)
   const [open, setOpen] = useState(false)
   const [modalActive, setModalActive] = useState(false)
@@ -45,7 +44,7 @@ export default function Header() {
   }, [])
 
   async function slideMenu(show) {
-    const panel = drawer.current
+    const panel = dialog.current
     const from = show ? 'translate3d(100%, 0, 0)' : getComputedStyle(panel).transform
     motion.current?.cancel()
     const animation = panel.animate([
@@ -57,6 +56,12 @@ export default function Header() {
       fill: 'both',
     })
     motion.current = animation
+    if (show) {
+      animation.pause()
+      animation.currentTime = 0
+      panel.showModal()
+      animation.play()
+    }
     try {
       await animation.finished
       if (motion.current !== animation) return
@@ -77,10 +82,9 @@ export default function Header() {
 
   function showMenu() {
     if (dialog.current.open) return
-    dialog.current.showModal()
+    slideMenu(true)
     setModalActive(true)
     setOpen(true)
-    slideMenu(true)
   }
 
   function closeMenu() {
@@ -106,16 +110,20 @@ export default function Header() {
     </header>
       {createPortal(<dialog ref={dialog} id="editorial-menu" autoFocus tabIndex={-1} className={`editorial-dialog${open ? ' is-open' : ''}`}
         aria-label="Menu de navegação" onCancel={(event) => { event.preventDefault(); closeMenu() }}
-        onClick={(event) => { if (event.target === event.currentTarget) closeMenu() }}>
-        <div ref={drawer} className="editorial-drawer">
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeMenu()
+        }}>
           <button className={`editorial-toggle editorial-close${open ? ' is-open' : ''}`} type="button"
             aria-label="Fechar menu" onClick={closeMenu}><MenuIcon /></button>
           <nav className="editorial-navigation" aria-label="Navegação principal">
             {links.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           </nav>
           <a className="editorial-appointment editorial-drawer-appointment" href={appointmentUrl}
-            target="_blank" rel="noreferrer" onClick={closeMenu}>Agende uma consulta</a>
-        </div>
+            target="_blank" rel="noreferrer" onClick={closeMenu}>
+            <span>Agende uma consulta</span>
+          </a>
       </dialog>, document.body)}
     </>
   )
