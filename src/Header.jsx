@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import './Header.css'
 
 const appointmentUrl = 'https://wa.me/5514997656912?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta.'
@@ -24,8 +25,16 @@ export default function Header() {
   useEffect(() => {
     if (!modalActive) return
     const previousOverflow = document.body.style.overflow
+    const previousPadding = document.body.style.paddingRight
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${parseFloat(getComputedStyle(document.body).paddingRight) + scrollbarWidth}px`
+    }
     document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = previousOverflow }
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.body.style.paddingRight = previousPadding
+    }
   }, [modalActive])
 
   useEffect(() => () => {
@@ -34,6 +43,7 @@ export default function Header() {
   }, [])
 
   function showMenu() {
+    if (dialog.current.open) return
     clearTimeout(closeTimer.current)
     dialog.current.showModal()
     setModalActive(true)
@@ -54,6 +64,7 @@ export default function Header() {
   }
 
   return (
+    <>
     <header className="editorial-header">
       <a className="editorial-brand" href="#" aria-label="Dra. Anathania Amim - início">
         <img src="/logotipo.png" alt="Dra. Anathania Amim — Cirurgia Dentista" />
@@ -67,7 +78,8 @@ export default function Header() {
           <MenuIcon />
         </button>
       </div>
-      <dialog ref={dialog} id="editorial-menu" className={`editorial-dialog${open ? ' is-open' : ''}`}
+    </header>
+      {createPortal(<dialog ref={dialog} id="editorial-menu" className={`editorial-dialog${open ? ' is-open' : ''}`}
         aria-label="Menu de navegação" onCancel={(event) => { event.preventDefault(); closeMenu() }}
         onClick={(event) => { if (event.target === event.currentTarget) closeMenu() }}>
         <div className="editorial-drawer">
@@ -79,7 +91,7 @@ export default function Header() {
           <a className="editorial-appointment editorial-drawer-appointment" href={appointmentUrl}
             target="_blank" rel="noreferrer" onClick={closeMenu}>Agende uma consulta</a>
         </div>
-      </dialog>
-    </header>
+      </dialog>, document.body)}
+    </>
   )
 }
