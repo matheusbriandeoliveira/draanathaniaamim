@@ -17,50 +17,75 @@ function MenuIcon() {
 export default function Header() {
   const dialog = useRef(null)
   const trigger = useRef(null)
-  const closeTimer = useRef(null)
-  const openingFrame = useRef(null)
+  const drawer = useRef(null)
+  const motion = useRef(null)
   const [open, setOpen] = useState(false)
   const [modalActive, setModalActive] = useState(false)
 
   useEffect(() => {
     if (!modalActive) return
     const previousOverflow = document.body.style.overflow
+    const previousRootOverflow = document.documentElement.style.overflow
     const previousPadding = document.body.style.paddingRight
     const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
     if (scrollbarWidth > 0) {
       document.body.style.paddingRight = `${parseFloat(getComputedStyle(document.body).paddingRight) + scrollbarWidth}px`
     }
     document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
     return () => {
       document.body.style.overflow = previousOverflow
+      document.documentElement.style.overflow = previousRootOverflow
       document.body.style.paddingRight = previousPadding
     }
   }, [modalActive])
 
   useEffect(() => () => {
-    clearTimeout(closeTimer.current)
-    cancelAnimationFrame(openingFrame.current)
+    motion.current?.cancel()
   }, [])
+
+  async function slideMenu(show) {
+    const panel = drawer.current
+    const from = show ? 'translate3d(100%, 0, 0)' : getComputedStyle(panel).transform
+    motion.current?.cancel()
+    const animation = panel.animate([
+      { transform: from },
+      { transform: show ? 'translate3d(0, 0, 0)' : 'translate3d(100%, 0, 0)' },
+    ], {
+      duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600,
+      easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
+      fill: 'both',
+    })
+    motion.current = animation
+    try {
+      await animation.finished
+      if (motion.current !== animation) return
+      if (show) {
+        panel.querySelector('button')?.focus({ preventScroll: true })
+      }
+      if (!show) {
+        dialog.current?.close()
+        setModalActive(false)
+        trigger.current?.focus({ preventScroll: true })
+        animation.cancel()
+        motion.current = null
+      }
+    } catch {
+      // A new request or unmount interrupts the current animation safely.
+    }
+  }
 
   function showMenu() {
     if (dialog.current.open) return
-    clearTimeout(closeTimer.current)
     dialog.current.showModal()
     setModalActive(true)
-    openingFrame.current = requestAnimationFrame(() => {
-      openingFrame.current = requestAnimationFrame(() => setOpen(true))
-    })
+    setOpen(true)
+    slideMenu(true)
   }
 
   function closeMenu() {
-    cancelAnimationFrame(openingFrame.current)
     setOpen(false)
-    clearTimeout(closeTimer.current)
-    closeTimer.current = setTimeout(() => {
-      dialog.current?.close()
-      setModalActive(false)
-      trigger.current?.focus({ preventScroll: true })
-    }, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 420)
+    slideMenu(false)
   }
 
   return (
@@ -79,12 +104,12 @@ export default function Header() {
         </button>
       </div>
     </header>
-      {createPortal(<dialog ref={dialog} id="editorial-menu" className={`editorial-dialog${open ? ' is-open' : ''}`}
+      {createPortal(<dialog ref={dialog} id="editorial-menu" autoFocus tabIndex={-1} className={`editorial-dialog${open ? ' is-open' : ''}`}
         aria-label="Menu de navegação" onCancel={(event) => { event.preventDefault(); closeMenu() }}
         onClick={(event) => { if (event.target === event.currentTarget) closeMenu() }}>
-        <div className="editorial-drawer">
+        <div ref={drawer} className="editorial-drawer">
           <button className={`editorial-toggle editorial-close${open ? ' is-open' : ''}`} type="button"
-            aria-label="Fechar menu" onClick={closeMenu} autoFocus><MenuIcon /></button>
+            aria-label="Fechar menu" onClick={closeMenu}><MenuIcon /></button>
           <nav className="editorial-navigation" aria-label="Navegação principal">
             {links.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           </nav>

@@ -1,8 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { usePhysicalMotion } from './usePhysicalMotion'
 import './App.css'
 import Header from './Header'
 import './HeroEntrance.css'
+
+function RevealWords({ text, offset = 0 }) {
+  return text.split(' ').map((word, index) => (
+    <Fragment key={`${index}-${word}`}>
+      {index > 0 ? ' ' : null}
+      <i className="hero-word" style={{ '--word-index': offset + index }}>{word}</i>
+    </Fragment>
+  ))
+}
 
 function App() {
   const [showFloatingWhatsapp, setShowFloatingWhatsapp] = useState(false)
@@ -25,12 +34,12 @@ function App() {
         <div className="hero-copy">
           <div className="professional-tag">CIRURGIÃ-DENTISTA | CROSP 142619</div>
           <h1>
-            <span>Seu sorriso conta</span>
-            <span>uma história.</span>
+            <span><RevealWords text="Seu sorriso conta" /></span>
+            <span><RevealWords text="uma história." offset={3} /></span>
           </h1>
           <p className="hero-subtitle">
-            <span>Te ajudo a expressar a beleza de ser</span>
-            <span>quem você é.</span>
+            <span><RevealWords text="Te ajudo a expressar a beleza de ser" /></span>
+            <span><RevealWords text="quem você é." offset={8} /></span>
           </p>
           <a
             className="hero-appointment"
