@@ -6,10 +6,7 @@
   color: #3d3e3d;
   font-family: 'Montserrat', sans-serif;
 }
-.clinical-editorial-experiences { background: #000000; color: #dddddd; }
-.clinical-editorial-experiences .editorial-gallery-arrow { border-color: #dddddd; }
-.clinical-editorial-experiences .editorial-gallery-dots button::after { background: #555555; }
-.clinical-editorial-experiences .editorial-gallery-dots button[aria-current]::after { background: #dddddd; }
+.clinical-editorial-experiences { background: linear-gradient(0deg, #ffffff 0%, #eeeeee 100%); color: #3d3e3d; }
 .clinical-cases-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .clinical-editorial-container { width: 79%; margin-inline: auto; }
 .clinical-editorial-heading { max-width: 840px; margin: 0 auto 48px; text-align: center; }
@@ -52,6 +49,11 @@
 .clinical-placeholder small { font-size: 12px; }
 .experience-card { position: relative; display: block; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; padding: 0; border: 0; border-radius: 22px; background: #dcd2cf; font: inherit; color: #ffffff; cursor: pointer; isolation: isolate; }
 .experience-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.experience-inline-video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000000; }
+.experience-video-start { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; font: inherit; color: #ffffff; cursor: pointer; }
+.experience-video-start:focus-visible { outline-offset: -4px; }
+.experience-video-card.is-playing { cursor: default; }
+.experience-video-card.is-playing::after { display: none; }
 .experience-card::after { position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); content: ''; pointer-events: none; }
 .experience-play { position: absolute; top: 50%; left: 50%; z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #ffffff; color: #3d3e3d; transform: translate(-50%, -50%); }
 .experience-play svg { width: 26px; height: 26px; }

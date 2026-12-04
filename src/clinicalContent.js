@@ -4,8 +4,17 @@
 // Experience: { id, title, type: 'video' | 'image', src, cover, alt, enabled, authorized, reviewed }
 // Video cover is required; optional captions points to a Portuguese .vtt file.
 // Use only approved media; never generate clinical imagery.
-export const clinicalCases = []
-export const experiences = []
+export const clinicalCases = [
+  { id: 'caso-1', title: 'Caso clínico 1', hideTitle: true, before: '/antesedepois/antes-1.png', after: '/antesedepois/depois-1.png', beforeAlt: 'Sorriso no registro de diagnóstico', afterAlt: 'Sorriso no registro de conclusão', enabled: true, authorized: false, reviewed: false },
+  { id: 'caso-2', title: 'Caso clínico 2', hideTitle: true, before: '/antesedepois/antes-2.png', after: '/antesedepois/depois-2.png', beforeAlt: 'Sorriso no segundo registro de diagnóstico', afterAlt: 'Sorriso no segundo registro de conclusão', enabled: true, authorized: false, reviewed: false },
+  { id: 'caso-3', title: 'Caso clínico 3', hideTitle: true, before: '/antesedepois/antes-3.png', after: '/antesedepois/depois-3.png', beforeAlt: 'Sorriso no terceiro registro de diagnóstico', afterAlt: 'Sorriso no terceiro registro de conclusão', enabled: true, authorized: false, reviewed: false },
+]
+export const experiences = [
+  { id: 'paciente-1', title: 'Relato de paciente', type: 'video', src: '/pacientes/paciente-1.mp4', cover: '/pacientes/paciente-1-capa.jpg', alt: 'Vídeo de relato de paciente', enabled: true, authorized: false, reviewed: false },
+  { id: 'paciente-2', title: 'Cuidado em destaque', type: 'video', src: '/pacientes/paciente-2.mp4', cover: '/pacientes/paciente-2-capa.jpg', alt: 'Vídeo sobre o trabalho da Dra. Anathania', enabled: true, authorized: false, reviewed: false },
+  { id: 'paciente-3', title: 'Dra. Anathania na mídia', type: 'video', src: '/pacientes/paciente-3.mp4', cover: '/pacientes/paciente-3-capa.jpg', alt: 'Vídeo de publicação sobre a Dra. Anathania', enabled: true, authorized: false, reviewed: false },
+  { id: 'paciente-4', title: 'Histórias de sorrisos', type: 'video', src: '/pacientes/paciente-4.mp4', cover: '/pacientes/paciente-4-capa.jpg', alt: 'Vídeo de experiência de paciente', enabled: true, authorized: false, reviewed: false },
+]
 
 export function approvedContent(items, kind) {
   return items.filter((item) => {
@@ -16,17 +25,16 @@ export function approvedContent(items, kind) {
 }
 
 export const casePreviews = import.meta.env?.DEV ? [
+  ...clinicalCases.filter((item) => item.enabled && !(item.authorized && item.reviewed)),
+  ...[
   { id: 'preview-case-1', title: 'Lentes Híbridas', placeholder: true },
   { id: 'preview-case-2', title: 'Facetas de Porcelana', placeholder: true },
   { id: 'preview-case-3', title: 'Clareamento Dental', placeholder: true },
   { id: 'preview-case-4', title: 'Implantes Dentários', placeholder: true },
+  ].slice(clinicalCases.filter((item) => item.enabled).length),
 ] : []
 
-export const experiencePreviews = import.meta.env?.DEV ? [
-  { id: 'preview-experience-1', title: 'Relato autorizado', type: 'video', placeholder: true },
-  { id: 'preview-experience-2', title: 'Conversa sobre o sorriso', type: 'video', placeholder: true },
-  { id: 'preview-experience-3', title: 'Cuidado e prevenção', type: 'image', placeholder: true },
-  { id: 'preview-experience-4', title: 'Entrevista com a Dra.', type: 'video', placeholder: true },
-  { id: 'preview-experience-5', title: 'Dúvidas sobre tratamentos', type: 'video', placeholder: true },
-  { id: 'preview-experience-6', title: 'Orientações de higiene', type: 'image', placeholder: true },
-] : []
+// Pending files can be reviewed locally, but never enter the production gallery.
+export const experiencePreviews = import.meta.env?.DEV
+  ? experiences.filter((item) => item.enabled && !(item.authorized && item.reviewed))
+  : []

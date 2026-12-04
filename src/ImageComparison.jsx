@@ -49,6 +49,6 @@ export default function ImageComparison({ item }) {
       <input className="clinical-range" type="range" min="0" max="100" step="1" value={Math.round(position)} onChange={(event) => setPosition(Number(event.target.value))}
         aria-label={`Comparar diagnóstico e conclusão: ${item.title}. Use as setas do teclado para ajustar.`} aria-valuetext={`${Math.round(position)}% diagnóstico, ${100 - Math.round(position)}% conclusão`} />
     </div>
-    <h3>{item.title}</h3>
+    {!item.hideTitle && <h3>{item.title}</h3>}
   </article>
 }
