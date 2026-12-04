@@ -14,6 +14,7 @@ function RevealWords({ text, offset = 0 }) {
 }
 
 function App() {
+  const [preloading, setPreloading] = useState(true)
   const [showFloatingWhatsapp, setShowFloatingWhatsapp] = useState(false)
   const heroRef = useRef(null)
   const motionRoot = usePhysicalMotion()
@@ -27,8 +28,16 @@ function App() {
   }, [])
 
   return (
-    <main className="hero-shell" ref={motionRoot}>
-      <section ref={heroRef} className="hero-panel" aria-label="Apresentação da Dra. Anathania Amim">
+    <main className={`hero-shell${preloading ? ' is-preloading' : ''}`} ref={motionRoot}>
+      {preloading && (
+        <div className="brand-preloader" role="status" aria-label="Carregando o site"
+          onAnimationEnd={(event) => {
+            if (event.target === event.currentTarget) setPreloading(false)
+          }}>
+          <img src="/logotipo.png" alt="Dra. Anathania Amim" fetchPriority="high" />
+        </div>
+      )}
+      <section ref={heroRef} className="hero-panel" inert={preloading} aria-label="Apresentação da Dra. Anathania Amim">
         <Header />
 
         <div className="hero-copy">

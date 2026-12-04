@@ -1,3 +1,31 @@
+.brand-preloader {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  animation: preloader-lifetime 1800ms linear both;
+}
+.brand-preloader img {
+  display: block;
+  width: clamp(170px, 28vw, 280px);
+  height: auto;
+  animation: preloader-logo 1800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes preloader-lifetime {
+  from, to { opacity: 1; }
+}
+@keyframes preloader-logo {
+  0% { opacity: 0; filter: blur(8px); }
+  30%, 55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 0; filter: blur(14px); }
+}
+.is-preloading .hero-panel,
+.is-preloading .hero-panel * {
+  animation-play-state: paused !important;
+}
+
 /* Only the visible mask changes; the Hero always retains its final geometry. */
 .hero-panel {
   --reveal-radius: 56px;
@@ -76,6 +104,8 @@
   .hero-panel { --reveal-radius: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .brand-preloader { animation-duration: 1ms; }
+  .brand-preloader img { animation: none; }
   .hero-panel,
   .hero-panel .editorial-header,
   .hero-panel .professional-tag,
