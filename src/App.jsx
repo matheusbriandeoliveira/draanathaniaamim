@@ -4,6 +4,8 @@ import './App.css'
 import Header from './Header'
 import TreatmentMarquee from './TreatmentMarquee'
 import AboutSection from './AboutSection'
+import TreatmentsSection from './TreatmentsSection'
+import ClinicalExperiences from './ClinicalExperiences'
 import './HeroEntrance.css'
 
 function RevealWords({ text, offset = 0 }) {
@@ -20,6 +22,21 @@ function App() {
   const [showFloatingWhatsapp, setShowFloatingWhatsapp] = useState(false)
   const heroRef = useRef(null)
   const motionRoot = usePhysicalMotion()
+
+  useEffect(() => {
+    const copy = heroRef.current.querySelector('.hero-copy')
+    let hasLeft = false
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        hasLeft = true
+        copy.classList.add('is-returning', 'is-words-hidden')
+      } else if (hasLeft && entry.intersectionRatio >= 0.1) {
+        copy.classList.remove('is-words-hidden')
+      }
+    }, { threshold: [0, 0.1] })
+    observer.observe(copy)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
@@ -83,6 +100,8 @@ function App() {
       </section>
       <TreatmentMarquee />
       <AboutSection />
+      <TreatmentsSection />
+      <ClinicalExperiences />
       <a
         className={`floating-whatsapp${showFloatingWhatsapp ? ' is-visible' : ''}`}
         aria-hidden={!showFloatingWhatsapp}

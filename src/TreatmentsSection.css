@@ -1,0 +1,95 @@
+.treatments-section {
+  width: calc(100% + 30px);
+  margin-inline: -15px;
+  padding: clamp(72px, 6vw, 116px) 0;
+  background: #f5f5f5;
+  color: #3d3e3d;
+  font-family: 'Montserrat', sans-serif;
+  scroll-margin-top: 24px;
+}
+.treatments-container { width: 79%; margin-inline: auto; }
+.treatments-heading { margin-bottom: clamp(36px, 3vw, 58px); text-align: center; }
+.treatments-heading p { margin: 0 0 4px; font-size: clamp(16px, 1.05vw, 20px); line-height: 1.5; font-weight: 400; }
+.treatments-heading h2 { margin: 0; font-size: clamp(28px, 2.1vw, 40px); line-height: 1.2; letter-spacing: -0.045em; font-weight: 600; }
+.treatments-footer { text-align: center; }
+.treatments-appointment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin-top: 48px;
+  padding: 10px 20px;
+  border: 1px solid #3d3e3d;
+  border-radius: 8px;
+  color: inherit;
+  font-size: 14px;
+  text-decoration: none;
+}
+.treatments-track {
+  --treatment-gap: clamp(12px, 1vw, 20px);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 4 * var(--treatment-gap)) / 5);
+  gap: var(--treatment-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 22px;
+}
+.treatments-track::-webkit-scrollbar { display: none; }
+.treatment-item {
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.treatment-item .treatment-photo {
+  clip-path: inset(100% 0 0 round 22px);
+  transition: clip-path 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.treatment-item.is-revealed .treatment-photo { transition-duration: 900ms; transition-delay: var(--reveal-delay, 0ms); }
+.treatment-item.is-revealed .treatment-photo,
+.treatment-item:focus-within .treatment-photo {
+  clip-path: inset(0 round 22px);
+}
+.treatment-item:focus-within .treatment-photo { transition-delay: 0ms; }
+.treatment-photo {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  position: relative;
+  display: block;
+  aspect-ratio: 288 / 544;
+  overflow: hidden;
+  border-radius: 22px;
+  isolation: isolate;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  color: #ffffff;
+  text-decoration: none;
+}
+.treatment-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1); }
+.treatment-photo::after { position: absolute; inset: 55% 0 0; z-index: 1; background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.72)); content: ''; pointer-events: none; }
+.treatment-plus { position: absolute; z-index: 2; top: clamp(16px, 1.46vw, 28px); right: clamp(16px, 1.46vw, 28px); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #ffffff; color: #3d3e3d; }
+.treatment-plus svg { width: 24px; height: 24px; }
+.treatment-name { position: absolute; z-index: 2; bottom: 30px; left: 16px; right: 16px; margin: 0; font-size: 18px; line-height: 1.35; font-weight: 300; text-align: center; text-wrap: balance; }
+.treatment-photo:focus-visible { outline-offset: -4px; }
+@media (hover: hover) { .treatment-photo:hover img { transform: scale(1.045); } }
+.treatments-controls { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+.treatments-controls button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #3d3e3d; border-radius: 50%; background: #ffffff; color: #3d3e3d; cursor: pointer; }
+.treatments-controls button:disabled { opacity: 0.3; cursor: default; }
+.treatments-controls svg { width: 20px; height: 20px; }
+@media (max-width: 760px) {
+  .treatments-section { width: calc(100% + 20px); margin-inline: -10px; padding-block: 64px; }
+  .treatments-container { width: calc(100% - 48px); }
+  .treatments-heading h2 { font-size: clamp(28px, 7vw, 36px); }
+  .treatments-track { grid-auto-columns: 100%; gap: 18px; }
+  .treatment-plus { top: 28px; right: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .treatment-photo img { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .treatment-item .treatment-photo { clip-path: none; transition: none; }
+}

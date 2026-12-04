@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './AboutSection.css'
+import ScrollWords from './ScrollWords'
 
 export default function AboutSection() {
   const section = useRef(null)
@@ -8,7 +9,7 @@ export default function AboutSection() {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setRevealed(true)
-      else if (entry.boundingClientRect.top > 0) setRevealed(false)
+      else setRevealed(false)
     }, { threshold: 0, rootMargin: '0px 0px -12% 0px' })
     observer.observe(section.current)
     return () => observer.disconnect()
@@ -19,8 +20,8 @@ export default function AboutSection() {
       <div className="about-layout">
         <div className="about-copy">
           <h2 id="about-title">
-            <strong>Prazer, sou a</strong>
-            <span>Dra. Anathania</span>
+            <strong><ScrollWords text="Prazer, sou a" /></strong>
+            <span><ScrollWords text="Dra. Anathania" /></span>
           </h2>
           <p className="about-credentials">Cirurgiã-dentista - (CRO-SP 142619)</p>
           <div className="about-story">

@@ -1,0 +1,32 @@
+.treatment-modal {
+  width: min(940px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #ffffff;
+  color: #3d3e3d;
+  font-family: 'Montserrat', sans-serif;
+}
+.treatment-modal[open] { animation: treatment-modal-arrive 300ms ease both; }
+.treatment-modal::backdrop { background: rgba(25, 26, 25, 0.55); backdrop-filter: blur(5px); }
+.treatment-modal-layout { display: grid; grid-template-columns: 36% minmax(0, 1fr); }
+.treatment-modal-photo { width: 100%; height: 100%; min-height: 560px; object-fit: cover; }
+.treatment-modal-copy { padding: 56px 40px 40px; }
+.treatment-modal-copy .treatment-modal-eyebrow { margin: 0 0 12px; font-size: 14px; color: #ab650e; }
+.treatment-modal-copy h2 { margin: 0 0 24px; font-size: clamp(28px, 3vw, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -0.04em; }
+.treatment-modal-copy p { margin: 0 0 18px; font-size: 16px; line-height: 1.65; }
+.treatment-modal-close { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #e5e5e5; border-radius: 50%; background: #ffffff; color: #3d3e3d; cursor: pointer; }
+.treatment-modal-close svg { width: 22px; height: 22px; }
+.treatment-modal-appointment { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; margin-top: 10px; padding: 12px 20px; border: 1px solid #3d3e3d; border-radius: 8px; color: inherit; font-size: 14px; text-decoration: none; }
+@keyframes treatment-modal-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .treatment-modal { width: calc(100% - 32px); max-height: calc(100dvh - 32px); border-radius: 22px; }
+  .treatment-modal-layout { grid-template-columns: minmax(0, 1fr); }
+  .treatment-modal-photo { height: 210px; min-height: 0; object-position: center 35%; }
+  .treatment-modal-copy { padding: 28px 24px 32px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .treatment-modal[open] { animation: none; } }
