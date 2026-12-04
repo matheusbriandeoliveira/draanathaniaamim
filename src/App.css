@@ -254,7 +254,7 @@
 
   .hero-panel {
     display: flex;
-    min-height: 0;
+    min-height: calc(100svh - 20px);
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
@@ -273,7 +273,7 @@
     display: block;
     width: 100%;
     aspect-ratio: 941 / 800;
-    flex: 0 0 auto;
+    flex: 1 0 auto;
     content: '';
     pointer-events: none;
   }
@@ -323,12 +323,35 @@
 
   .instagram-card {
     position: absolute;
+    width: 198px;
+    min-height: 44px;
+    gap: 8px;
+    padding: 5px 9px;
     right: 0;
     bottom: clamp(24px, 7vw, 48px);
     left: 0;
     max-width: calc(100% - 36px);
     margin: 0 auto;
   }
+
+  .instagram-card .profile-photo-wrap {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .instagram-card .profile-photo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .instagram-card .verified-badge {
+    width: 12px;
+    height: 12px;
+  }
+
+  .instagram-card .instagram-name { font-size: 11px; }
+  .instagram-card .instagram-handle { font-size: 9px; }
 }
 
 @media (max-width: 420px) {
