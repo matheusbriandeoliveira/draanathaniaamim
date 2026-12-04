@@ -60,11 +60,13 @@ function App() {
         <Header />
 
         <div className="hero-copy">
+          <div className="hero-heading">
           <div className="professional-tag">CIRURGIÃ-DENTISTA | CROSP 142619</div>
           <h1>
             <span><RevealWords text="Seu sorriso conta" /></span>
             <span><RevealWords text="uma história." offset={3} /></span>
           </h1>
+          </div>
           <p className="hero-subtitle">
             <span><RevealWords text="Te ajudo a expressar a beleza de ser" /></span>
             <span><RevealWords text="quem você é." offset={8} /></span>
