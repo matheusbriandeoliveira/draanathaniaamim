@@ -2,6 +2,8 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { usePhysicalMotion } from './usePhysicalMotion'
 import './App.css'
 import Header from './Header'
+import TreatmentMarquee from './TreatmentMarquee'
+import AboutSection from './AboutSection'
 import './HeroEntrance.css'
 
 function RevealWords({ text, offset = 0 }) {
@@ -79,6 +81,8 @@ function App() {
           </span>
         </a>
       </section>
+      <TreatmentMarquee />
+      <AboutSection />
       <a
         className={`floating-whatsapp${showFloatingWhatsapp ? ' is-visible' : ''}`}
         aria-hidden={!showFloatingWhatsapp}
