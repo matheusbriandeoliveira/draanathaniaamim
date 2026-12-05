@@ -27,9 +27,9 @@ export default function AppointmentPopup({ home, consentResolved, preferencesOpe
     if (!home) return () => document.removeEventListener('click', contact, true)
     function check() {
       if (shownInMemory) return
-      const faq = document.getElementById('duvidas')
-      const bounds = faq?.getBoundingClientRect()
-      const faqVisible = Boolean(bounds && bounds.top < window.innerHeight * 0.85 && bounds.bottom > 0)
+      const mapElement = document.querySelector('#localizacao .clinic-map-observer')
+      const bounds = mapElement?.getBoundingClientRect()
+      const mapVisible = Boolean(bounds && bounds.top < window.innerHeight * 0.85 && bounds.bottom > 0)
       const lastValue = read(local, storageKeys.popup)
       const lastShown = lastValue === null ? NaN : Number(lastValue)
       if (Number.isFinite(lastShown) && Date.now() - lastShown >= popupInterval) {
@@ -37,14 +37,14 @@ export default function AppointmentPopup({ home, consentResolved, preferencesOpe
       }
       const videoPlaying = [...document.querySelectorAll('video')].some((video) => !video.paused && !video.ended)
       const blocked = !consentResolved || preferencesOpen || Boolean(document.querySelector('[data-cookie-banner], dialog[open]')) || videoPlaying
-      if (!canOfferAppointment({ now: Date.now(), faqVisible, lastShown, home, visible: document.visibilityState === 'visible', blocked, contacted: contactedInMemory || read(session, storageKeys.contact) === '1' })) return
+      if (!canOfferAppointment({ now: Date.now(), mapVisible, lastShown, home, visible: document.visibilityState === 'visible', blocked, contacted: contactedInMemory || read(session, storageKeys.contact) === '1' })) return
       shownInMemory = true
       write(local, storageKeys.popup, String(Date.now()))
       setOpen(true)
     }
-    const faq = document.getElementById('duvidas')
+    const mapElement = document.querySelector('#localizacao .clinic-map-observer')
     const observer = new IntersectionObserver(check, { rootMargin: '0px 0px -15% 0px' })
-    if (faq) observer.observe(faq)
+    if (mapElement) observer.observe(mapElement)
     const timer = window.setInterval(check, 1000)
     window.addEventListener('scroll', check, { passive: true })
     document.addEventListener('visibilitychange', check)

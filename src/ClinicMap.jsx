@@ -11,7 +11,7 @@ export default function ClinicMap() {
   const container = useRef(null)
   const canvas = useRef(null)
   const [nearby, setNearby] = useState(false)
-  const [fallback, setFallback] = useState(!apiKey || !mapId)
+  const [fallback, setFallback] = useState(() => !apiKey || !mapId || (typeof window !== 'undefined' && window.matchMedia('(max-width: 760px)').matches))
   const [ready, setReady] = useState(false)
   const [interactive, setInteractive] = useState(false)
   const [visible, setVisible] = useState(false)
@@ -28,7 +28,7 @@ export default function ClinicMap() {
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) { setNearby(true); observer.disconnect() }
-    }, { rootMargin: '250px' })
+    }, { rootMargin: '1200px 0px' })
     observer.observe(container.current)
     return () => observer.disconnect()
   }, [])
@@ -40,8 +40,8 @@ export default function ClinicMap() {
     let marker
     let maps
     const mapElement = canvas.current
-    const useEmbed = () => { if (!cancelled) setFallback(true) }
-    window.addEventListener('anathania-maps-auth-failure', useEmbed)
+    const activateEmbed = () => { if (!cancelled) setFallback(true) }
+    window.addEventListener('anathania-maps-auth-failure', activateEmbed)
     async function initialize() {
       try {
         maps = await loadGoogleMaps(apiKey)
@@ -63,12 +63,12 @@ export default function ClinicMap() {
         const pin = new PinElement({ background: '#3D3E3D', borderColor: '#E0C469', glyphColor: '#E0C469', scale: 1.25 })
         marker = new AdvancedMarkerElement({ map, position: result.geometry.location, title: 'Dra. Anathania Amim — Rua Quatro de Abril, 735', content: pin })
         setReady(true)
-      } catch { useEmbed() }
+      } catch { activateEmbed() }
     }
     initialize()
     return () => {
       cancelled = true
-      window.removeEventListener('anathania-maps-auth-failure', useEmbed)
+      window.removeEventListener('anathania-maps-auth-failure', activateEmbed)
       if (marker) marker.map = null
       if (map) maps.event.clearInstanceListeners(map)
       mapElement?.replaceChildren()

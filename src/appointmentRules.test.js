@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { canOfferAppointment, isAppointmentLink, popupInterval } from './appointmentRules.js'
 
-const eligible = { now: 1000000, lastShown: NaN, faqVisible: true }
-test('offers only while the FAQ section is visible', () => {
+const eligible = { now: 1000000, lastShown: NaN, mapVisible: true }
+test('offers only while the map section is visible', () => {
   assert.equal(canOfferAppointment(eligible), true)
-  assert.equal(canOfferAppointment({ ...eligible, faqVisible: false }), false)
+  assert.equal(canOfferAppointment({ ...eligible, mapVisible: false }), false)
   assert.equal(canOfferAppointment({ now: eligible.now, lastShown: NaN }), false)
 })
 

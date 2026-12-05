@@ -12,7 +12,7 @@ export default function Footer() {
   }, [])
   return <footer ref={root} className="site-footer"><div className="site-footer-container">
     <div className="footer-brand">
-      <a href="/#inicio" aria-label="Ir ao início"><img src="/logotipoRodape.png" alt={professional.name} loading="lazy" /></a>
+      <a href="/#inicio" aria-label="Ir ao início"><img src="/logotipo.png" alt={professional.name} loading="lazy" /></a>
       <p className="footer-registration">{professional.occupation} | {professional.registration}</p>
       <p className="footer-desktop-phrase">Odontologia que respeita sua essência e individualidade.</p>
       <p className="footer-mobile-phrase">Odontologia que respeita sua essência.</p>

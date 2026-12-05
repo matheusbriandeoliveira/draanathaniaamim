@@ -1,7 +1,7 @@
 export const popupInterval = 7 * 24 * 60 * 60 * 1000
-export function canOfferAppointment({ now, lastShown, faqVisible = false, contacted = false, blocked = false, home = true, visible = true }) {
+export function canOfferAppointment({ now, lastShown, mapVisible = false, contacted = false, blocked = false, home = true, visible = true }) {
   if (!home || !visible || blocked || contacted) return false
-  if (!faqVisible) return false
+  if (!mapVisible) return false
   return !Number.isFinite(lastShown) || (now >= lastShown && now - lastShown >= popupInterval)
 }
 export function isAppointmentLink(href) {
