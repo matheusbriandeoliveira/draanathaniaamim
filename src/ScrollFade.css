@@ -1,0 +1,11 @@
+[data-scroll-fade] {
+  opacity: 0;
+  translate: 0 14px;
+  transition: opacity 500ms ease, translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-scroll-fade='still'] { translate: none; }
+[data-scroll-fade].is-in-view,
+[data-scroll-fade]:focus-within { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-fade] { opacity: 1; translate: none; transition: none; }
+}

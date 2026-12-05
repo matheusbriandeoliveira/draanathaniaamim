@@ -70,6 +70,7 @@
   cursor: pointer;
 }
 .editorial-toggle::before {
+  display: none;
   position: absolute;
   inset: -2px;
   padding: 2px;
@@ -198,7 +199,17 @@
   .editorial-brand img { width: clamp(95px, 22.5vw, 153px); }
   .editorial-actions { gap: clamp(12px, 3vw, 24px); }
   .editorial-appointment { font-size: clamp(10px, 2.6vw, 14px); }
-  .editorial-toggle { width: 44px; height: 44px; gap: 5px; }
+  .editorial-toggle {
+    width: 44px;
+    height: 44px;
+    gap: 5px;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .editorial-toggle:focus:not(:focus-visible) { outline: none; }
+  .editorial-toggle:focus-visible { outline: 2px solid #3d3e3d; outline-offset: 5px; }
   .editorial-toggle span { width: 20px; height: 2px; }
   .editorial-toggle.is-open span:first-child { transform: translateY(7px) rotate(45deg); }
   .editorial-toggle.is-open span:last-child { transform: translateY(-7px) rotate(-45deg); }
