@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import './TreatmentsSection.css'
 import ScrollWords from './ScrollWords'
 import TreatmentModal from './TreatmentModal'
+import { professional } from './siteConfig'
 
 const treatments = [
   ['Lentes Híbridas', 'lentes-hibridas', 'tratamento-2.png'],
@@ -76,7 +77,7 @@ export default function TreatmentsSection() {
           <button type="button" onClick={() => navigate(1)} disabled={position >= last} aria-label="Próximo tratamento" aria-controls="treatments-gallery"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m10 6 6 6-6 6" stroke="currentColor" strokeWidth="1.5" /></svg></button>
         </nav>}
         <div className="treatments-footer">
-          <a className="treatments-appointment" href="https://wa.me/5514997656912?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noreferrer">Agende sua avaliação</a>
+          <a className="treatments-appointment" href={`${professional.whatsapp}?text=${encodeURIComponent('Olá, gostaria de agendar uma avaliação.')}`} target="_blank" rel="noreferrer">Agende sua avaliação</a>
         </div>
       </div>
       {selectedTreatment && <TreatmentModal treatment={selectedTreatment} onClose={() => setSelectedTreatment(null)} />}

@@ -46,3 +46,22 @@ button:focus-visible {
 #root {
   min-height: 100vh;
 }
+
+/* Consistent, subtle feedback without shifting button geometry. */
+:where(.hero-appointment, .header-appointment, .editorial-drawer-appointment,
+  .treatment-card button, .treatment-card a, .treatments-appointment, .treatments-controls button,
+  .editorial-gallery-arrow, .faq-contact-button, .location-button,
+  .final-cta-button, .appointment-popup-button) {
+  transition: filter 250ms ease;
+}
+@media (hover: hover) {
+  :where(.hero-appointment, .header-appointment, .editorial-drawer-appointment,
+    .treatment-card button, .treatment-card a, .treatments-appointment, .treatments-controls button,
+    .editorial-gallery-arrow, .faq-contact-button, .location-button,
+    .final-cta-button, .appointment-popup-button):not(:disabled):hover {
+    filter: brightness(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.faq-contact-button, .location-button, .treatments-controls button, .editorial-gallery-arrow) { transition: none; }
+}

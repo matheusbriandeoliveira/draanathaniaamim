@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import './TreatmentModal.css'
+import { professional } from './siteConfig'
 
 const details = {
   'lentes-hibridas': [
@@ -68,7 +69,7 @@ export default function TreatmentModal({ treatment, onClose }) {
           <h2 id="treatment-modal-title">{name}</h2>
           {details[slug].map((paragraph, index) => <p key={paragraph} id={index === 0 ? 'treatment-modal-intro' : undefined}>{paragraph}</p>)}
           <a className="treatment-modal-appointment" target="_blank" rel="noreferrer"
-            href={`https://wa.me/5514997656912?text=${encodeURIComponent(`Olá, gostaria de agendar uma avaliação para saber mais sobre ${name}.`)}`}>Agende sua avaliação</a>
+            href={`${professional.whatsapp}?text=${encodeURIComponent(`Olá, gostaria de agendar uma avaliação para saber mais sobre ${name}.`)}`}>Agende sua avaliação</a>
         </div>
       </div>
     </dialog>, document.body,

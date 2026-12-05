@@ -4,6 +4,7 @@ import ScrollWords from './ScrollWords'
 import { useScrollFade } from './useScrollFade'
 import { directionsUrl } from './locationMap'
 import './LocationSection.css'
+import { professional } from './siteConfig'
 
 export default function LocationSection() {
   const section = useRef(null)
@@ -18,8 +19,8 @@ export default function LocationSection() {
           <div><dt>Segunda a sexta-feira</dt><dd>8h às 20h</dd></div>
           <div><dt>Sábado</dt><dd>8h às 12h</dd></div>
           <div><dt>Domingo</dt><dd>Fechado</dd></div>
-          <div><dt>Agendamentos</dt><dd><a href="tel:+5514997656912">(14) 99765-6912</a></dd></div>
-          <div><dt>Contato</dt><dd><a href="tel:+5514991633835">(14) 99163-3835</a></dd></div>
+          <div><dt>Agendamentos</dt><dd><a href={`tel:${professional.phones[0].number}`}>{professional.phones[0].display}</a></dd></div>
+          <div><dt>Contato</dt><dd><a href={`tel:${professional.phones[1].number}`}>{professional.phones[1].display}</a></dd></div>
         </dl>
         <div className="location-actions" data-scroll-fade>
           <a className="location-button location-directions" href={directionsUrl} target="_blank" rel="noreferrer">Como chegar</a>

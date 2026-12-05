@@ -1,10 +1,11 @@
 import { useRef, useState } from 'react'
 import { Chevron } from './EditorialCarousel'
+import { professional } from './siteConfig'
 
 function ClinicalPhoto({ src, alt, placeholder, stage }) {
   return <div className={`clinical-photo clinical-photo-${stage}`}>
     {placeholder ? <div className="clinical-placeholder"><span>Prévia de layout</span><small>Fotografia clínica pendente</small></div> : <img src={src} alt={alt} loading="lazy" decoding="async" />}
-    <span className="clinical-identification">Dra. Anathania Amim | CRO-SP 142619</span>
+    <span className="clinical-identification">{professional.name} | {professional.registration}</span>
   </div>
 }
 

@@ -1,5 +1,6 @@
-export const clinicAddress = 'Rua Quatro de Abril, 735, Centro, Marília, SP, Brasil'
-export const directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=Rua+Quatro+de+Abril+735+Centro+Marilia+SP'
+import { professional } from './siteConfig.js'
+export const clinicAddress = professional.address
+export const directionsUrl = professional.directions
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`
 export const embeddedMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(clinicAddress)}&z=17&hl=pt-BR&output=embed`
 

@@ -1,0 +1,101 @@
+.site-footer { width: 100%; padding: 56px 24px 32px; background: #e6d3ba; color: #3d3e3d; font-family: 'Montserrat', sans-serif; text-align: center; }
+.site-footer-container { width: 100%; max-width: 720px; margin-inline: auto; }
+.site-footer a { color: inherit; text-decoration: none; }
+.site-footer a { transition: color 250ms ease; }
+.site-footer a:hover { color: #8a6525; text-decoration: none; }
+.site-footer a:focus-visible { outline: 2px solid #3d3e3d; outline-offset: 3px; }
+.footer-brand > a { display: inline-block; }
+.footer-brand > a img { display: block; width: min(100%, 250px); height: auto; margin-inline: auto; }
+.footer-brand > p { max-width: 360px; margin: 10px auto 0; color: #555555; font-size: 14px; line-height: 1.6; }
+.footer-brand > .footer-registration { margin-top: 20px; font-size: 13px; }
+.footer-social { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.footer-social a { display: grid; width: 44px; height: 44px; place-items: center; }
+.footer-social svg, .footer-social img { display: block; width: 24px; height: 24px; object-fit: contain; }
+.footer-social .footer-contour-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: var(--footer-icon) center / contain no-repeat;
+  mask: var(--footer-icon) center / contain no-repeat;
+}
+.footer-instagram-icon { --footer-icon: url('/instagramContorno.png'); }
+.footer-whatsapp-icon { --footer-icon: url('/whatsappContorno.png'); }
+.footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; padding-top: 28px; border-top: 1px solid rgba(61, 62, 61, 0.18); }
+.footer-main h2 { margin: 0 0 14px; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 1px; }
+.footer-main ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.footer-main li { display: flex; min-height: 44px; justify-content: center; align-items: center; font-size: 14px; line-height: 1.5; }
+.footer-main li a { display: flex; min-height: 44px; align-items: center; justify-content: center; }
+.footer-bottom { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(61, 62, 61, 0.18); }
+.footer-bottom nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; }
+.footer-bottom nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: 12px; }
+.footer-bottom > p { margin: 0; color: #555555; font-size: 11px; line-height: 1.6; }
+.footer-credit { display: inline-flex; min-height: 44px; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
+.footer-credit span { color: #555555; font-size: 12px; font-weight: 400; }
+.footer-credit strong { font-size: 14px; font-weight: 600; }
+.footer-credit span, .footer-credit strong { transition: color 250ms ease; }
+.site-footer .footer-credit:hover { text-decoration: none; }
+.site-footer .footer-credit:hover span,
+.site-footer .footer-credit:hover strong { color: #8a6525; }
+@media (prefers-reduced-motion: reduce) {
+  .footer-credit span, .footer-credit strong { transition: none; }
+}
+.footer-in-view .floating-whatsapp.is-visible { opacity: 0; visibility: hidden; pointer-events: none; }
+.footer-brand > .footer-mobile-phrase,
+.footer-mobile-professional { display: none; }
+.footer-desktop-professional { display: none; }
+@media (min-width: 761px) {
+  .site-footer { padding: 70px 0 24px; text-align: left; }
+  .site-footer-container {
+    display: grid;
+    width: 88%;
+    max-width: none;
+    grid-template-columns: 1.25fr 0.8fr 1fr 1.1fr;
+    align-items: start;
+    column-gap: clamp(28px, 4vw, 76px);
+  }
+  .footer-brand { min-width: 0; }
+  .footer-brand > a img { margin-inline: 0; }
+  .footer-brand > .footer-desktop-phrase { max-width: 270px; margin: 20px 0 0; line-height: 1.7; }
+  .footer-brand > .footer-registration,
+  .footer-brand > .footer-social { display: none; }
+  .footer-main { display: contents; }
+  .footer-main h2,
+  .footer-desktop-professional h2 { margin: 8px 0 22px; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 1px; }
+  .footer-main ul { gap: 14px; }
+  .footer-main li,
+  .footer-main li a { min-height: 0; justify-content: flex-start; }
+  .footer-desktop-professional { display: block; }
+  .footer-desktop-professional p { margin: 0 0 12px; color: #555555; font-size: 14px; line-height: 1.5; }
+  .footer-bottom { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 22px; margin-top: 60px; padding-top: 24px; }
+  .footer-bottom > p { order: -1; }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  .site-footer-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+}
+@media (max-width: 760px) {
+  .site-footer { padding: 45px 24px max(30px, env(safe-area-inset-bottom)); background: #e6d3ba; color: #3d3e3d; }
+  .footer-brand > a img { width: min(100%, 220px); }
+  .footer-main,
+  .footer-brand > .footer-registration,
+  .footer-brand > .footer-desktop-phrase,
+  .footer-social a:last-child,
+  .footer-bottom > p { display: none; }
+  .footer-brand > .footer-mobile-phrase { display: block; margin-top: 20px; color: #555555; font-size: 13px; }
+  .footer-social { margin-top: 30px; gap: 16px; }
+  .footer-social a:nth-child(2) { order: -1; }
+  .footer-mobile-professional { display: block; margin-top: 35px; }
+  .footer-mobile-professional::before { display: block; width: 45%; height: 1px; margin: 0 auto 24px; background: rgba(61, 62, 61, 0.18); content: ''; }
+  .footer-mobile-professional p { margin: 0; color: #555555; font-size: 12px; line-height: 1.6; }
+  .footer-mobile-professional p + p { margin-top: 4px; }
+  .footer-bottom { margin-top: 16px; padding-top: 0; border: 0; gap: 12px; }
+  .footer-bottom nav { column-gap: 16px; }
+  .footer-bottom nav a { color: #3d3e3d; }
+  .footer-credit span { color: #555555; }
+  .footer-credit strong { color: #3d3e3d; font-size: 13px; font-weight: 600; }
+  .site-footer a:focus-visible { outline-color: #3d3e3d; }
+}
+.site-footer .footer-bottom nav a:hover { color: #8a6525; }
+@media (prefers-reduced-motion: reduce) {
+  .site-footer a { transition: none; }
+}

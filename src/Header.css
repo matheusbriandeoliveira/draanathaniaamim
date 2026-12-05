@@ -122,6 +122,7 @@
 .editorial-close { position: absolute; top: 33px; right: clamp(24px, 5vw, 96px); }
 .editorial-navigation {
   display: flex;
+  flex: 0 0 auto;
   width: calc(100% + var(--drawer-padding-left) + var(--drawer-padding-right));
   margin-left: calc(-1 * var(--drawer-padding-left));
   margin-right: calc(-1 * var(--drawer-padding-right));
@@ -181,6 +182,7 @@
   .editorial-dialog[open] {
     align-items: center;
     justify-content: center;
+    justify-content: safe center;
     text-align: center;
   }
   .editorial-navigation {

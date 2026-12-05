@@ -23,7 +23,7 @@ function EditorialBlock({ type, eyebrow, title, emphasis, description, children 
   </section>
 }
 
-function ExperienceCard({ item, onOpen }) {
+export function ExperienceCard({ item, onOpen }) {
   const video = useRef(null)
   const [started, setStarted] = useState(false)
 

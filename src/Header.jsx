@@ -1,20 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import './Header.css'
+import { professional } from './siteConfig'
 
-const appointmentUrl = 'https://wa.me/5514997656912?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta.'
+const appointmentUrl = professional.appointment
 const links = [
-  ['Tratamentos', '#tratamentos'],
+  ['Início', '#inicio'],
   ['Sobre mim', '#sobre-mim'],
+  ['Tratamentos', '#tratamentos'],
+  ['Casos clínicos', '#casos-clinicos'],
+  ['Experiências', '#experiencias'],
+  ['Jornada do paciente', '#jornada-do-paciente'],
+  ['Perguntas frequentes', '#duvidas'],
   ['Localização', '#localizacao'],
-  ['Dúvidas', '#duvidas'],
 ]
 
 function MenuIcon() {
   return <><span /><span /><span /></>
 }
 
-export default function Header() {
+export default function Header({ home = true }) {
   const dialog = useRef(null)
   const trigger = useRef(null)
   const motion = useRef(null)
@@ -95,7 +100,7 @@ export default function Header() {
   return (
     <>
     <header className="editorial-header">
-      <a className="editorial-brand" href="#" aria-label="Dra. Anathania Amim - início">
+      <a className="editorial-brand" href={home ? '#inicio' : '/#inicio'} aria-label="Dra. Anathania Amim - início">
         <img src="/logotipo.png" alt="Dra. Anathania Amim — Cirurgia Dentista" />
       </a>
       <div className="editorial-actions">
@@ -118,7 +123,7 @@ export default function Header() {
           <button className={`editorial-toggle editorial-close${open ? ' is-open' : ''}`} type="button"
             aria-label="Fechar menu" onClick={closeMenu}><MenuIcon /></button>
           <nav className="editorial-navigation" aria-label="Navegação principal">
-            {links.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+            {links.map(([label, href]) => <a key={href} href={home ? href : `/${href}`} onClick={closeMenu}>{label}</a>)}
           </nav>
           <a className="editorial-appointment editorial-drawer-appointment" href={appointmentUrl}
             target="_blank" rel="noreferrer" onClick={closeMenu}>

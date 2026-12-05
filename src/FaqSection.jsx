@@ -3,6 +3,7 @@ import { faqItems } from './faqContent'
 import ScrollWords from './ScrollWords'
 import { useScrollFade } from './useScrollFade'
 import './FaqSection.css'
+import { professional } from './siteConfig'
 
 export default function FaqSection() {
   const [opened, setOpened] = useState(faqItems[0]?.id ?? null)
@@ -48,7 +49,7 @@ export default function FaqSection() {
       <div className="faq-contact" data-scroll-fade>
         <h3>Ainda tem alguma dúvida?</h3>
         <p>Minha equipe está à disposição para ajudar você.</p>
-        <a className="faq-contact-button" href="https://wa.me/5514997656912" target="_blank" rel="noreferrer">
+        <a className="faq-contact-button" href={professional.whatsapp} target="_blank" rel="noreferrer">
           <img src="/whatsapp.png" alt="" width="22" height="22" loading="lazy" />
           <span>Fale com nossa equipe</span>
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12" stroke="currentColor" strokeWidth="1.5" /></svg>

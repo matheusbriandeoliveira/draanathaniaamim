@@ -11,6 +11,7 @@ import LocationSection from './LocationSection'
 import FaqSection from './FaqSection'
 import FinalCta from './FinalCta'
 import './HeroEntrance.css'
+import { professional } from './siteConfig'
 
 function RevealWords({ text, offset = 0 }) {
   return text.split(' ').map((word, index) => (
@@ -51,7 +52,7 @@ function App() {
   }, [])
 
   return (
-    <main className={`hero-shell${preloading ? ' is-preloading' : ''}`} ref={motionRoot}>
+    <main id="inicio" className={`hero-shell${preloading ? ' is-preloading' : ''}`} ref={motionRoot}>
       {preloading && (
         <div className="brand-preloader" role="status" aria-label="Carregando o site"
           onAnimationEnd={(event) => {
@@ -78,7 +79,7 @@ function App() {
           <a
             className="hero-appointment"
             data-spring="interactive"
-            href="https://wa.me/5514997656912?text=Olá%2C%20gostaria%20de%20agendar%20uma%20consulta."
+            href={professional.appointment}
             target="_blank"
             rel="noreferrer"
           >
@@ -89,7 +90,7 @@ function App() {
 
         <a
           className="instagram-card"
-          href="https://www.instagram.com/dra.anathania_amim/"
+          href={professional.instagram}
           target="_blank"
           rel="noreferrer"
           aria-label="Instagram da Dra. Anathania Amim"
@@ -116,7 +117,7 @@ function App() {
         className={`floating-whatsapp${showFloatingWhatsapp ? ' is-visible' : ''}`}
         aria-hidden={!showFloatingWhatsapp}
         tabIndex={showFloatingWhatsapp ? 0 : -1}
-        href="https://wa.me/5514997656912?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20consulta."
+        href={professional.appointment}
         target="_blank"
         rel="noreferrer"
         aria-label="Agendar uma consulta pelo WhatsApp"
