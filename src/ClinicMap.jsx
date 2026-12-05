@@ -18,11 +18,12 @@ export default function ClinicMap() {
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('clinic-map-in-view', entry.isIntersecting)
       if (entry.isIntersecting && entry.intersectionRatio >= 0.05) setVisible(true)
       else if (!entry.isIntersecting) setVisible(false)
     }, { threshold: [0, 0.05] })
     observer.observe(container.current)
-    return () => observer.disconnect()
+    return () => { observer.disconnect(); document.body.classList.remove('clinic-map-in-view') }
   }, [])
 
   useEffect(() => {

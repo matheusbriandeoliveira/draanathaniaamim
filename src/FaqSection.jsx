@@ -32,7 +32,8 @@ export default function FaqSection() {
           const open = opened === item.id
           const questionId = `faq-question-${item.id}`
           const answerId = `faq-answer-${item.id}`
-          return <article data-scroll-fade className={`faq-item${open ? ' is-open' : ''}`} key={item.id}>
+          return <div data-scroll-fade className="faq-reveal-item" key={item.id}>
+          <article className={`faq-item${open ? ' is-open' : ''}`}>
             <h3>
               <button className="faq-question" id={questionId} type="button" aria-expanded={open} aria-controls={answerId} onClick={() => setOpened(open ? null : item.id)}>
                 <span className="faq-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
@@ -44,6 +45,7 @@ export default function FaqSection() {
               <div className="faq-answer-inner"><p>{item.answer}</p></div>
             </div>
           </article>
+          </div>
         })}
       </div>
       <div className="faq-contact" data-scroll-fade>

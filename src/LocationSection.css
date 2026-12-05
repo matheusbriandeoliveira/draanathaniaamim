@@ -1,6 +1,8 @@
 .location-section { width: calc(100% + 30px); margin-inline: -15px; padding: clamp(64px, 5vw, 96px) 0; background: #ffffff; color: #3d3e3d; font-family: 'Montserrat', sans-serif; scroll-margin-top: 24px; }
 .location-layout { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); align-items: stretch; gap: 50px; width: 94%; margin-inline: auto; }
 .location-information { align-self: center; }
+.location-desktop-details { display: block; }
+.location-mobile-details, .location-mobile-icon { display: none; }
 .location-eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 12px; font-weight: 500; line-height: 1.5; letter-spacing: 0.18em; }
 .location-eyebrow > span { width: 25px; height: 2px; background: #e0c469; }
 .location-information h2 { margin: 0; font-size: clamp(38px, 3.125vw, 60px); font-weight: 400; line-height: 1.05; letter-spacing: -0.05em; }
@@ -45,22 +47,40 @@
 }
 @media (max-width: 760px) {
   .location-section { width: calc(100% + 20px); margin-inline: -10px; padding-block: 64px; }
-  .location-layout { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .location-information { padding-inline: 8px; text-align: center; }
+  .location-layout { width: calc(100% - 48px); grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .location-information { min-width: 0; padding-inline: 0; text-align: left; }
   .location-eyebrow { justify-content: center; }
-  .location-information h2 { font-size: clamp(38px, 10vw, 48px); }
-  .location-description { margin-inline: auto; }
+  .location-information h2 { font-size: clamp(38px, 10vw, 48px); text-align: center; }
+  .location-description { margin: 18px auto 0; text-align: center; }
+  .location-desktop-details { display: none; }
+  .location-mobile-details { display: block; margin-top: 24px; }
+  .location-mobile-group { padding: 18px 0; }
+  .location-mobile-group + .location-mobile-group { border-top: 1px solid rgba(61, 62, 61, 0.16); }
+  .location-mobile-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 14px; font-weight: 500; line-height: 1.4; }
+  .location-mobile-icon { display: block; width: 20px; height: 20px; flex: 0 0 20px; }
+  .location-mobile-group address { font-style: normal; font-size: 16px; font-weight: 500; line-height: 1.5; }
+  .location-mobile-group address span { font-size: 14px; font-weight: 400; }
+  .location-mobile-group dl { margin: 0; font-size: 13px; line-height: 1.5; }
+  .location-mobile-group dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 30px; }
+  .location-mobile-group dt { min-width: 0; font-weight: 400; }
+  .location-mobile-group dd { margin: 0; font-weight: 500; text-align: right; }
+  .location-mobile-phones a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-decoration: none; white-space: nowrap; }
   .location-address { margin-top: 32px; }
   .location-address address { font-size: 23px; }
   .location-details > div { flex-direction: column; align-items: center; gap: 4px; }
   .location-details dd { text-align: center; }
-  .location-actions { justify-content: center; }
-  .location-button { font-size: 12px; }
+  .location-actions { justify-content: stretch; margin-top: 8px; }
+  .location-button { flex: 1 1 100%; width: 100%; min-height: 48px; font-size: 14px; }
   .location-button-arrow { flex-basis: 28px; height: 28px; }
-  .clinic-map { min-height: 380px; }
-  .clinic-map-open { top: 16px; left: 16px; }
-  .clinic-map-interaction { top: 70px; left: 16px; }
-  .clinic-map-caption { left: 16px; bottom: 60px; padding: 14px 16px; text-align: center; }
+  .clinic-map { height: clamp(220px, 55vw, 250px); min-height: 0; border-radius: 16px; }
+  .clinic-map-open { top: 12px; left: 12px; min-height: 44px; padding: 8px 10px; font-size: 12px; }
+  .clinic-map-interaction { top: 64px; left: 12px; min-height: 44px; }
+  .clinic-map-caption { display: none; }
+  .location-section .clinic-map-consent { justify-content: flex-start; gap: 10px; padding: 16px; overflow-y: auto; }
+  .location-section .clinic-map-consent > * { flex-shrink: 0; }
+  .location-section .clinic-map-consent h3 { font-size: 17px; }
+  .location-section .clinic-map-consent p { font-size: 12px; line-height: 1.5; }
+  .clinic-map-in-view .floating-whatsapp.is-visible { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .clinic-map-reveal { clip-path: none; transition: none; }
