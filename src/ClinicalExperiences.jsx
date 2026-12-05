@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import ScrollWords from './ScrollWords'
+import ScrollReveal from './ScrollReveal'
 import EditorialCarousel from './EditorialCarousel'
 import ImageComparison from './ImageComparison'
 import ExperienceModal from './ExperienceModal'
@@ -10,19 +11,12 @@ const cases = [...approvedContent(clinicalCases, 'case'), ...casePreviews].slice
 const stories = [...approvedContent(experiences, 'experience'), ...experiencePreviews]
 
 function EditorialBlock({ type, eyebrow, title, emphasis, description, children }) {
-  const root = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0 })
-    observer.observe(root.current)
-    return () => observer.disconnect()
-  }, [])
-  return <section ref={root} id={type === 'cases' ? 'casos-clinicos' : 'experiencias'} className={`clinical-editorial clinical-editorial-${type}${visible ? ' is-visible' : ''}`} aria-labelledby={`${type}-title`}>
+  return <section id={type === 'cases' ? 'casos-clinicos' : 'experiencias'} className={`clinical-editorial clinical-editorial-${type}`} aria-labelledby={`${type}-title`}>
     <div className="clinical-editorial-container">
       <header className="clinical-editorial-heading">
         {eyebrow && <p className="clinical-eyebrow"><span aria-hidden="true" />{eyebrow}</p>}
         <h2 id={`${type}-title`}><ScrollWords text={title} />{' '}<strong><ScrollWords text={emphasis} /></strong><span aria-hidden="true">.</span></h2>
-        {description && <p className="clinical-intro">{description}</p>}
+        {description && <p className="clinical-intro"><ScrollWords text={description} /></p>}
       </header>
       <div className="clinical-editorial-content">{children}</div>
     </div>
@@ -79,10 +73,10 @@ export default function ClinicalExperiences() {
   const [selected, setSelected] = useState(null)
   return <>
     {cases.length > 0 && <EditorialBlock type="cases" title="Cada sorriso conta" emphasis="uma história" description="Planejamento individualizado e cuidado em cada etapa para respeitar as características, as necessidades e a história de cada sorriso.">
-      <div className="clinical-cases-grid">{cases.map((item) => <ImageComparison key={item.id} item={item} />)}</div>
+      <div className="clinical-cases-grid">{cases.map((item, index) => <ScrollReveal key={item.id} delay={index * 120}><ImageComparison item={item} /></ScrollReveal>)}</div>
     </EditorialBlock>}
     {stories.length > 0 && <EditorialBlock type="experiences" title="Muito além de" emphasis="um sorriso" description="O que dizem nossos pacientes">
-      <EditorialCarousel label="Experiências" columns={Math.min(5, stories.length)}>{stories.map((item) => <ExperienceCard key={item.id} item={item} onOpen={setSelected} />)}</EditorialCarousel>
+      <EditorialCarousel label="Experiências" columns={Math.min(5, stories.length)}>{stories.map((item, index) => <ScrollReveal key={item.id} delay={index * 120}><ExperienceCard item={item} onOpen={setSelected} /></ScrollReveal>)}</EditorialCarousel>
     </EditorialBlock>}
     {selected && <ExperienceModal item={selected} onClose={() => setSelected(null)} />}
   </>

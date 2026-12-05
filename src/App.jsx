@@ -6,6 +6,7 @@ import TreatmentMarquee from './TreatmentMarquee'
 import AboutSection from './AboutSection'
 import TreatmentsSection from './TreatmentsSection'
 import ClinicalExperiences from './ClinicalExperiences'
+import PatientJourney from './PatientJourney'
 import './HeroEntrance.css'
 
 function RevealWords({ text, offset = 0 }) {
@@ -104,6 +105,7 @@ function App() {
       <AboutSection />
       <TreatmentsSection />
       <ClinicalExperiences />
+      <PatientJourney />
       <a
         className={`floating-whatsapp${showFloatingWhatsapp ? ' is-visible' : ''}`}
         aria-hidden={!showFloatingWhatsapp}
