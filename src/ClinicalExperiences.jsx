@@ -75,7 +75,7 @@ export default function ClinicalExperiences() {
     {cases.length > 0 && <EditorialBlock type="cases" title="Cada sorriso conta" emphasis="uma história" description="Planejamento individualizado e cuidado em cada etapa para respeitar as características, as necessidades e a história de cada sorriso.">
       <div className="clinical-cases-grid">{cases.map((item, index) => <ScrollReveal key={item.id} delay={index * 120}><ImageComparison item={item} /></ScrollReveal>)}</div>
     </EditorialBlock>}
-    {stories.length > 0 && <EditorialBlock type="experiences" title="Muito além de" emphasis="um sorriso" description="O que dizem nossos pacientes">
+    {stories.length > 0 && <EditorialBlock type="experiences" title="Muito além de" emphasis="um sorriso" description="O que dizem nossos pacientes.">
       <EditorialCarousel label="Experiências" columns={Math.min(5, stories.length)}>{stories.map((item, index) => <ScrollReveal key={item.id} delay={index * 120}><ExperienceCard item={item} onOpen={setSelected} /></ScrollReveal>)}</EditorialCarousel>
     </EditorialBlock>}
     {selected && <ExperienceModal item={selected} onClose={() => setSelected(null)} />}
